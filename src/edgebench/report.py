@@ -287,7 +287,15 @@ def _quality_matrix(data, summary) -> str:
     ncols = sum(len(v) for v in cats.values())
     return (f"<div class='qg' style='grid-template-columns:90px repeat({ncols},1fr)'><div></div>{head}{''.join(rows)}</div>"
             "<p class='note'>Each cell is one task: teal = pass, red = fail. Hover a cell for the model's raw answer and the grader's verdict. "
-            "Full answers are in <code>quality_results.csv</code>.</p>")
+            "Full answers are in <code>quality_results.csv</code>.</p>" + _known_issues(cats))
+
+
+def _known_issues(cats) -> str:
+    from .evalsuite import load_suite
+    shown = {tid for ids in cats.values() for tid in ids}
+    notes = [f"<code>{esc(t['id'])}</code>: {esc(t['known_issue'])}" for t in load_suite()["tasks"]
+             if t.get("known_issue") and t["id"] in shown]
+    return f"<p class='note'>Known issue: {'; '.join(notes)}</p>" if notes else ""
 
 
 def _truncation_note(summary, manifest) -> str:
@@ -355,7 +363,7 @@ def _methodology(manifest) -> str:
         <dt>Generation throughput</dt><dd>(generated tokens − 1) ÷ time from first to last token: steady-state decoding, with the first token counted under TTFT.</dd>
         <dt>End-to-end latency</dt><dd>Generation call to final token, for the stated prompt and output lengths.</dd>
         <dt>Peak MLX memory</dt><dd><code>mx.get_peak_memory()</code> after a reset before each run: weights, KV cache and activations allocated by MLX. It is <i>not</i> total system memory use.</dd>
-        <dt>Accuracy</dt><dd>Fraction of the {esc(p.get('quality_limit') or 'full')}-per-category custom tasks passed by deterministic programmatic graders.</dd>
+        <dt>Accuracy</dt><dd>Fraction of the custom tasks ({'all 36' if not p.get('quality_limit') else str(p['quality_limit']) + ' per category'}) passed by deterministic programmatic graders.</dd>
       </dl></div>
       <div><h3>Protocol</h3><ul>
         <li>One model at a time, each in an isolated subprocess, so memory is released between variants. No concurrent inference.</li>

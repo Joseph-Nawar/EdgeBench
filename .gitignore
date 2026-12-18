@@ -10,3 +10,6 @@ __pycache__/
 runs/*/jobs/
 scratch/
 .DS_Store
+
+# local demo recordings (large binaries; not part of the repo)
+media/

@@ -9,6 +9,10 @@ EdgeBench is a small, reproducible benchmark that answers that question with rea
 - Isolation: each model runs in its own subprocess, so memory is released between variants.
 - A shareable report. It is one HTML file with Plotly inlined, works offline, and needs no model weights to view.
 
+![EdgeBench dashboard: real results for Qwen3-4B at 4/6/8-bit on an Apple M5 MacBook Air](docs/dashboard.png)
+
+*Screenshot of the real dashboard for run `20261218-200334_standard`. To explore it interactively, download [`runs/20261218-200334_standard/report.html`](runs/20261218-200334_standard/report.html) and open it in any browser (fully offline). GitHub shows .html files as source, not as a page.*
+
 <!-- RESULTS:START -->
 ## Results (Apple M5 MacBook Air, 16 GB, macOS 26.7.3, AC power)
 
@@ -43,7 +47,13 @@ Real measurements from `runs/20261218-200334_standard/` (MLX 0.33.0, mlx-lm 0.32
 - **Accuracy.** The 4-bit variant answered 2 fewer questions correctly than the other two. No statistical test was performed, so these results neither establish nor rule out a real quality difference between quantisations. One of those two extra misses was a truncated answer, not a wrong one. A larger, standard evaluation would be needed to draw conclusions.
 - **Cross-check gap.** About 0.8 points of the −3.4% generation gap come from a definitional difference: mlx-lm counts the first token in its generation rate and EdgeBench does not. The remainder is unexplained. Likely contributors are the different prompt content (random tokens vs text) and machine state, since the cross-check ran right after the 8-bit run.
 
-Known suite issue (v1.0, kept as measured): `json-04` expects the product name `"Aurora X2"`, and all three variants answered `"Aurora X2 headphones"`. The prompt is ambiguous. Fixing the gold answer after seeing results would be post-hoc tuning, so it stays a v1.1 candidate. It affects all variants equally.
+### Known evaluation issues (results preserved as measured)
+
+1. **Generation-limit truncation.** Quality answers are capped at 384 tokens. Reasoning was cut off before a final answer (`finish_reason = length`) on `logic-08` for all three variants and on `logic-05` for 4-bit. These count as failures. They reflect the cap and the model's verbosity as much as its reasoning, and the report lists them under the quality charts.
+2. **Ambiguous gold answer.** `json-04` asks for the "product" and expects `"Aurora X2"`. All three variants answered `"Aurora X2 headphones"`, which is a defensible reading. It is graded as a failure for every variant, so it does not change the comparison.
+
+Neither item was re-graded or re-run after seeing the results. Fixes (a higher cap, a clearer prompt) are candidates for a future suite version, which would need a fresh run.
+
 <!-- RESULTS:END -->
 
 ## Quick start

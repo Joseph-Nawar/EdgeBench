@@ -75,6 +75,7 @@
      "expected": {"date": "2025-03-14", "time": "15:30", "room": "4B"},
      "reference_response": "{\"date\": \"2025-03-14\", \"time\": \"15:30\", \"room\": \"4B\"}", "wrong_response": "{\"date\": \"2025-03-14\", \"time\": \"3:30\", \"room\": \"4B\"}"},
     {"id": "json-04", "category": "json_extraction", "grader": "json_fields",
+     "known_issue": "Ambiguous: 'product' could reasonably be 'Aurora X2 headphones'; gold answer is 'Aurora X2'. Kept as graded in v1.0.",
      "prompt": "Extract product (string), price (number, without currency symbol) and in_stock (boolean) from this text: \"The Aurora X2 headphones cost $129.99 and are currently in stock.\"",
      "expected": {"product": "Aurora X2", "price": 129.99, "in_stock": true},
      "reference_response": "{\"product\": \"Aurora X2\", \"price\": 129.99, \"in_stock\": true}", "wrong_response": "{\"product\": \"Aurora X2\", \"price\": 129.99, \"in_stock\": false}"},
