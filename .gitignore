@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# model weights live in the Hugging Face cache (~/.cache/huggingface), never in the repo
+*.safetensors
+*.gguf
+*.bin
+# runs: job specs are regenerated; results + reports are kept
+runs/*/jobs/
+scratch/
+.DS_Store

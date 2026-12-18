@@ -1,0 +1,137 @@
+{
+  "run_id": "20261218-200334_standard",
+  "simulated": false,
+  "started_at": "2026-12-18T18:03:34+00:00",
+  "finished_at": "2026-12-18T18:11:40+00:00",
+  "status": "complete",
+  "profile": {
+    "name": "standard",
+    "models": [
+      "4bit",
+      "6bit",
+      "8bit"
+    ],
+    "context_lengths": [
+      256,
+      1024,
+      2048
+    ],
+    "gen_tokens": 128,
+    "warmup_runs": 1,
+    "measured_runs": 5,
+    "quality_limit": null,
+    "quality_max_tokens": 384,
+    "sustained_seconds": 0,
+    "sustained_context": 512,
+    "sustained_gen_tokens": 128,
+    "cooldown_seconds": 20,
+    "model_timeout_seconds": 1800,
+    "seed": 0,
+    "description": "Recommended comparison: all quantisations, 3 contexts, 5 reps, full quality suite."
+  },
+  "system": {
+    "chip": "Apple M5",
+    "model_identifier": "Mac17,3",
+    "arch": "arm64",
+    "cpu_cores": 10,
+    "perf_cores": 4,
+    "efficiency_cores": 6,
+    "unified_memory_gb": 16.0,
+    "macos": "26.7.3",
+    "kernel": "25.6.0",
+    "python_executable": "~/Downloads/edgebench/.venv/bin/python",
+    "disk_free_gb": 148.548493312,
+    "power_source": "AC Power",
+    "battery_percent": 90,
+    "low_power_mode": false,
+    "thermal": {
+      "raw": "Note: No thermal warning level has been recorded | Note: No performance warning level has been recorded | Note: No CPU power status has been recorded",
+      "cpu_speed_limit": null,
+      "thermal_warning_level": null,
+      "performance_warning_level": null
+    },
+    "mlx": {
+      "available": true,
+      "metal": true,
+      "default_device": "Device(gpu, 0)"
+    },
+    "versions": {
+      "python": "3.12.15",
+      "mlx": "0.33.0",
+      "mlx-metal": "0.33.0",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.27.1",
+      "huggingface-hub": "2.8.0",
+      "plotly": "7.2.0",
+      "psutil": "7.2.2"
+    },
+    "sys_mem_total_gb": 17.179869184,
+    "sys_mem_available_gb": 10.136122818559999,
+    "psutil_available_gb": 5.065293824,
+    "kernel_free_pct": 59,
+    "sys_mem_used_pct": 70.5,
+    "swap_used_gb": 0.0
+  },
+  "download_plan": {
+    "budget_gb": 10.0,
+    "cached_before": [
+      "4bit",
+      "6bit",
+      "8bit"
+    ],
+    "to_download": [],
+    "download_gb": 0.0,
+    "skipped": {}
+  },
+  "execution_order": [
+    "4bit",
+    "6bit",
+    "8bit"
+  ],
+  "order_policy": "profile order (low to high bits)",
+  "model_status": {
+    "4bit": "ok",
+    "6bit": "ok",
+    "8bit": "ok"
+  },
+  "model_files": {
+    "4bit": {
+      "local_path": "~/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit/snapshots/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "size_gb": 2.279
+    },
+    "6bit": {
+      "local_path": "~/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-6bit/snapshots/783506c0297bb0e37d9f53ba10e4f821a4c0c76a",
+      "size_gb": 3.285
+    },
+    "8bit": {
+      "local_path": "~/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-8bit/snapshots/0e42af58449718de7931ee04f28191fbe6c43a56",
+      "size_gb": 4.29
+    }
+  },
+  "models": {
+    "4bit": {
+      "repo": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+      "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+      "bits": 4,
+      "group_size": 64,
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "license": "apache-2.0"
+    },
+    "6bit": {
+      "repo": "mlx-community/Qwen3-4B-Instruct-2507-6bit",
+      "revision": "783506c0297bb0e37d9f53ba10e4f821a4c0c76a",
+      "bits": 6,
+      "group_size": 64,
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "license": "apache-2.0"
+    },
+    "8bit": {
+      "repo": "mlx-community/Qwen3-4B-Instruct-2507-8bit",
+      "revision": "0e42af58449718de7931ee04f28191fbe6c43a56",
+      "bits": 8,
+      "group_size": 64,
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "license": "apache-2.0"
+    }
+  }
+}

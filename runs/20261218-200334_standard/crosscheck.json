@@ -1,0 +1,46 @@
+{
+  "model": "4bit",
+  "repo": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "prompt_tokens": 2048,
+  "generation_tokens": 128,
+  "num_trials": 5,
+  "averages": {
+    "prompt_tps": 1333.273,
+    "generation_tps": 45.529,
+    "peak_memory": 3.205
+  },
+  "trials": [
+    {
+      "prompt_tps": "1339.332",
+      "generation_tps": "45.223",
+      "peak_memory": "3.204",
+      "total_time": "4.375"
+    },
+    {
+      "prompt_tps": "1339.464",
+      "generation_tps": "45.554",
+      "peak_memory": "3.204",
+      "total_time": "4.355"
+    },
+    {
+      "prompt_tps": "1340.402",
+      "generation_tps": "45.510",
+      "peak_memory": "3.205",
+      "total_time": "4.356"
+    },
+    {
+      "prompt_tps": "1329.584",
+      "generation_tps": "45.693",
+      "peak_memory": "3.205",
+      "total_time": "4.356"
+    },
+    {
+      "prompt_tps": "1317.585",
+      "generation_tps": "45.663",
+      "peak_memory": "3.205",
+      "total_time": "4.373"
+    }
+  ],
+  "command": "mlx_lm.benchmark --model ~/.cache/huggingface/hub/models--mlx-community--Qwen3-4B-Instruct-2507-4bit/snapshots/50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b -p 2048 -g 128 -n 5"
+}

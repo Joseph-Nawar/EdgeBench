@@ -1,0 +1,31 @@
+model,task_id,category,correct,finish_reason,gen_tokens,grade_detail,response
+4bit,arith-01,arithmetic,True,stop,60,expected 1786,"47 × 38  
+= 47 × (40 - 2)  
+= 47×40 - 47×2  
+= 1880 - 94  
+= 1786
+
+Answer: 1786"
+4bit,logic-01,logic,True,stop,134,accept ['yes'],"We are given:
+
+- All bloops are razzies.  
+- All razzies are lazzies.  
+
+We are asked: Is every bloop necessarily a lazzie?
+
+Let’s analyze the logic:
+
+- If all bloops are razzies, then every bloop belongs to the set of razzies.
+- If all razzies are lazzies, then every razzie belongs to the set of lazzies.
+
+Therefore, by transitivity:
+
+Every bloop → is a razzie → is a lazzie.
+
+So, every bloop is a lazzie.
+
+Answer: yes
+
+Answer: yes"
+4bit,json-01,json_extraction,True,stop,23,all fields match,"{""name"": ""Maria Lopez"", ""age"": 34, ""city"": ""Lisbon""}"
+4bit,instr-01,instruction_following,False,stop,5,failed rules: ['word_count'],RED SUNRISE

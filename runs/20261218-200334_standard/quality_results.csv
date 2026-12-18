@@ -1,0 +1,788 @@
+model,task_id,category,correct,finish_reason,gen_tokens,grade_detail,response
+4bit,arith-01,arithmetic,True,stop,60,expected 1786,"47 × 38  
+= 47 × (40 - 2)  
+= 47×40 - 47×2  
+= 1880 - 94  
+= 1786
+
+Answer: 1786"
+4bit,arith-02,arithmetic,True,stop,23,expected 45,"12 pens × $3.75 = $45.00
+
+Answer: 45"
+4bit,arith-03,arithmetic,True,stop,46,expected 126,"15% of 840 = (15/100) × 840 = 0.15 × 840 = 126  
+Answer: 126"
+4bit,arith-04,arithmetic,True,stop,39,expected 120,"Speed = Distance ÷ Time  
+Speed = 270 km ÷ 2.25 h  
+Speed = 120 km/h
+
+Answer: 120"
+4bit,arith-05,arithmetic,True,stop,48,expected 107,"(125 + 375) = 500  
+500 / 4 = 125  
+125 - 18 = 107  
+
+Answer: 107"
+4bit,arith-06,arithmetic,True,stop,110,expected 198,"Perimeter of a rectangle = 2 × (length + width)  
+Given: Perimeter = 58 cm, width = 11 cm  
+
+So:  
+58 = 2 × (length + 11)  
+Divide both sides by 2:  
+29 = length + 11  
+length = 29 - 11 = 18 cm  
+
+Area = length × width = 18 × 11 = 198 cm²  
+
+Answer: 198"
+4bit,arith-07,arithmetic,True,stop,40,expected 64,"3 boxes × 24 apples = 72 apples  
+72 - 17 = 55  
+55 + 9 = 64  
+
+Answer: 64"
+4bit,arith-08,arithmetic,True,stop,135,expected 1830,"We use the formula for the sum of an arithmetic series:
+
+$$
+\text{Sum} = \frac{n}{2}(a + l)
+$$
+
+where:
+- $ n $ is the number of terms,
+- $ a $ is the first term,
+- $ l $ is the last term.
+
+Here, $ a = 1 $, $ l = 60 $, $ n = 60 $.
+
+$$
+\text{Sum} = \frac{60}{2}(1 + 60) = 30 \times 61 = 1830
+$$
+
+Answer: 1830"
+4bit,arith-09,arithmetic,True,stop,64,expected 80,"Increase $80 by 25%:  
+$ 80 \times 1.25 = 100 $
+
+Decrease $100 by 20%:  
+$ 100 \times 0.80 = 80 $
+
+Answer: 80"
+4bit,logic-01,logic,True,stop,134,accept ['yes'],"We are given:
+
+- All bloops are razzies.  
+- All razzies are lazzies.  
+
+We are asked: Is every bloop necessarily a lazzie?
+
+Let’s analyze the logic:
+
+- If all bloops are razzies, then every bloop belongs to the set of razzies.
+- If all razzies are lazzies, then every razzie belongs to the set of lazzies.
+
+Therefore, by transitivity:
+
+Every bloop → is a razzie → is a lazzie.
+
+So, every bloop is a lazzie.
+
+Answer: yes
+
+Answer: yes"
+4bit,logic-02,logic,True,stop,57,accept ['no'],"No, we cannot conclude for certain that Tom is black, because the statement ""Some cats are black"" only tells us that at least one cat is black, but does not imply that all cats are black or that Tom, being a cat, must be black.
+
+Answer: no"
+4bit,logic-03,logic,True,stop,35,accept ['chloe'],"Anna is taller than Ben, and Ben is taller than Chloe. So, Chloe is shorter than both Ben and Anna.
+
+Therefore, Chloe is the shortest.
+
+Answer: Chloe"
+4bit,logic-04,logic,True,stop,87,accept ['no'],"We are given:
+
+- If it rains, the ground gets wet. (Rain → Wet ground)
+- The ground is not wet. (¬Wet ground)
+
+We are asked: Did it rain?
+
+This is a logical implication:  
+Rain → Wet ground  
+Contrapositive: ¬Wet ground → ¬Rain
+
+Since the ground is not wet, by the contrapositive, it did not rain.
+
+Answer: no"
+4bit,logic-05,logic,False,length,384,"accept ['4', '4th', 'fourth', 'position 4']","We are given:
+
+- Five people in positions 1 to 5.
+- Gus is in position 1.
+- Eve is in position 3.
+- Fay is in position 5.
+- Dan stands **immediately before** Eve.
+- Hal is the fifth person.
+
+We need to find in which position Hal stands.
+
+---
+
+Let’s assign positions:
+
+Position: 1    2    3    4    5  
+Person:   Gus   ?    Eve   ?    Fay
+
+Now, Dan stands **immediately before** Eve.
+
+Eve is in position 3 → immediately before is position 2.
+
+So Dan is in position  2.
+
+So far:
+
+Position: 1    2    3    4    5  
+Person:   Gus   Dan   Eve   ?    Fay
+
+Now, the only person left is Hal.
+
+We are told: ""Hal is the fifth person.""
+
+This likely means Hal is the one in position 5.
+
+But position 5 is already taken by Fay.
+
+Wait — contradiction?
+
+Let’s double-check.
+
+We have:
+
+- Gus → 1  
+- Dan → 2 (immediately before Eve, who is in 3)  
+- Eve → 3  
+- Fay → 5  
+
+So positions:
+
+1: Gus  
+2: Dan  
+3: Eve  
+4: ?  
+5: Fay  
+
+So only one person left: Hal.
+
+So Hal must be in position 4.
+
+But the statement says: ""Hal is the fifth person.""
+
+Does that mean Hal is the fifth person in the line? Or the fifth person listed?
+
+Possibility: ""Hal is the fifth person"" might mean Hal is the last one in the line — i.e., in position 5.
+
+But position 5 is taken by Fay.
+
+So contradiction?
+
+Wait — maybe ""Hal is the fifth person"" means Hal is"
+4bit,logic-06,logic,True,stop,11,"accept ['grandfather', 'grandpa', 'paternal grandfather']","A is the grandfather of C.
+
+Answer: grandfather"
+4bit,logic-07,logic,True,stop,93,expected 42,"Look at the differences between terms:
+
+6 - 2 = 4  
+12 - 6 = 6  
+20 - 12 = 8  
+30 - 20 = 10  
+
+The differences are increasing by 2: 4, 6, 8, 10 → next difference is 12.
+
+So, 30 + 12 = 42.
+
+Answer: 42"
+4bit,logic-08,logic,False,length,384,accept ['both'],"We are told:
+
+- There are three boxes:
+  - One has only apples
+  - One has only oranges
+  - One has both apples and oranges
+
+- Every box is **labelled incorrectly**.
+
+- You take one fruit from the box labelled **'both'** and it is an **apple**.
+
+We are to determine what is in the box labelled **'oranges'**.
+
+---
+
+### Step-by-step reasoning:
+
+Since **all labels are incorrect**, we can use that fact to deduce the contents.
+
+Let’s denote the boxes:
+
+- Box A: labelled ""both""
+- Box B: labelled ""apples""
+- Box C: labelled ""oranges""
+
+We know:
+- The box labelled ""both"" is **not** the one with both fruits.
+- The box labelled ""apples"" is **not** the one with only apples.
+- The box labelled ""oranges"" is **not** the one with only oranges.
+
+Now, we take **one fruit from the box labelled 'both'** and it is an **apple**.
+
+So, the box labelled ""both"" does **not** contain both (since that would be the correct label, but all labels are wrong), and it does **not** contain only oranges (since we got an apple), and it does **not** contain only apples (because if it did, it would be correctly labelled — but all labels are wrong).
+
+Wait — let's be careful.
+
+We know:
+- The box labelled ""both"" is **not** the one with both fruits.
+- It **does not** contain only oranges (we got an apple).
+- It **does not** contain only apples (because if it did, it would be correctly labelled — but all labels are wrong).
+
+So, the box labelled ""both"" **cannot** have:
+- Only apples → would be correct label
+- Only oranges"
+4bit,logic-09,logic,True,stop,95,accept ['saturday'],"Today is Wednesday.
+
+We want to find the day of the week 10 days from today.
+
+Since the days of the week repeat every 7 days, we can find the remainder when 10 is divided by 7:
+
+10 ÷ 7 = 1 remainder 3
+
+So, 10 days from Wednesday is 3 days after Wednesday.
+
+Wednesday → Thursday (1) → Friday (2) → Saturday (3)
+
+Answer: Saturday"
+4bit,json-01,json_extraction,True,stop,23,all fields match,"{""name"": ""Maria Lopez"", ""age"": 34, ""city"": ""Lisbon""}"
+4bit,json-02,json_extraction,True,stop,34,all fields match,"{""order_id"": ""A-1042"", ""quantity"": 3, ""unit_price"": 7.5, ""destination"": ""Berlin""}"
+4bit,json-03,json_extraction,True,stop,33,all fields match,"{""date"": ""2025-03-14"", ""time"": ""15:30"", ""room"": ""4B""}"
+4bit,json-04,json_extraction,False,stop,29,mismatched keys: ['product'],"{""product"": ""Aurora X2 headphones"", ""price"": 129.99, ""in_stock"": true}"
+4bit,json-05,json_extraction,True,stop,24,all fields match,"{""email"": ""help@example.org"", ""phone"": ""+1-555-0142""}"
+4bit,json-06,json_extraction,True,stop,20,all fields match,"{""ingredients"": [""flour"", ""sugar"", ""eggs"", ""butter""]}"
+4bit,json-07,json_extraction,True,stop,49,all fields match,"{
+  ""flight"": ""BA284"",
+  ""origin"": ""London"",
+  ""destination"": ""Boston"",
+  ""departure"": ""09:15"",
+  ""arrival"": ""11:50""
+}"
+4bit,json-08,json_extraction,True,stop,19,all fields match,"{""respondents"": 1250, ""yes_percent"": 64}"
+4bit,json-09,json_extraction,True,stop,15,all fields match,"{""open_weekends"": false, ""free_parking"": true}"
+4bit,instr-01,instruction_following,False,stop,5,failed rules: ['word_count'],RED SUNRISE
+4bit,instr-02,instruction_following,True,stop,13,all rules pass,"- Apple  
+- Banana  
+- Cherry  
+- Kiwi"
+4bit,instr-03,instruction_following,True,stop,20,all rules pass,"Brewed with care, sipped slowly, and enjoyed to the very last drop — DONE"
+4bit,instr-04,instruction_following,True,stop,10,all rules pass,"banana,banana,banana,banana,banana"
+4bit,instr-05,instruction_following,True,stop,2,all rules pass,blue
+4bit,instr-06,instruction_following,True,stop,17,all rules pass,"[2, 4, 6, 8, 10]"
+4bit,instr-07,instruction_following,False,stop,11,failed rules: ['word_count'],"Vast, blue ocean whispers to the shore."
+4bit,instr-08,instruction_following,True,stop,2,all rules pass,yes
+4bit,instr-09,instruction_following,True,stop,6,all rules pass,"ALPHA
+OMEGA"
+6bit,arith-01,arithmetic,True,stop,60,expected 1786,"47 × 38  
+= 47 × (40 - 2)  
+= 47×40 - 47×2  
+= 1880 - 94  
+= 1786
+
+Answer: 1786"
+6bit,arith-02,arithmetic,True,stop,44,expected 45,"Cost of one pen = $3.75  
+Cost of 12 pens = 12 × 3.75 = 45.00  
+
+Answer: 45.00"
+6bit,arith-03,arithmetic,True,stop,32,expected 126,"15% of 840 = 0.15 × 840 = 126  
+Answer: 126"
+6bit,arith-04,arithmetic,True,stop,39,expected 120,"Speed = Distance ÷ Time  
+Speed = 270 km ÷ 2.25 h  
+Speed = 120 km/h  
+
+Answer: 120"
+6bit,arith-05,arithmetic,True,stop,48,expected 107,"(125 + 375) = 500  
+500 / 4 = 125  
+125 - 18 = 107  
+
+Answer: 107"
+6bit,arith-06,arithmetic,True,stop,101,expected 198,"Perimeter of a rectangle = 2 × (length + width)  
+Given: Perimeter = 58 cm, width = 11 cm  
+
+So:  
+58 = 2 × (length + 11)  
+29 = length + 11  
+length = 29 - 11 = 18 cm  
+
+Area = length × width = 18 × 11 = 198 cm²  
+
+Answer: 198"
+6bit,arith-07,arithmetic,True,stop,61,expected 64,"Sara starts with 3 × 24 = 72 apples.  
+She gives away 17: 72 - 17 = 55.  
+She buys 9 more: 55 + 9 = 64.  
+
+Answer: 64"
+6bit,arith-08,arithmetic,True,stop,122,expected 1830,"To find the sum of all integers from 1 to 60 inclusive, use the formula for the sum of an arithmetic series:
+
+$$
+\text{Sum} = \frac{n}{2}(first\ term + last\ term)
+$$
+
+Here, $ n = 60 $, first term = 1, last term = 60.
+
+$$
+\text{Sum} = \frac{60}{2}(1 + 60) = 30 \times 61 = 1830
+$$
+
+Answer: 1830"
+6bit,arith-09,arithmetic,True,stop,62,expected 80,"Increase $80 by 25%:  
+$80 \times 1.25 = 100$
+
+Decrease $100 by 20%:  
+$100 \times 0.80 = 80$
+
+Answer: 80"
+6bit,logic-01,logic,True,stop,146,accept ['yes'],"We are given:
+
+- All bloops are razzies.  
+- All razzies are lazzies.
+
+We are asked: Is every bloop necessarily a lazzie?
+
+Let’s break it down:
+
+1. ""All bloops are razzies"" means: If something is a bloop, then it is a razzie.  
+2. ""All razzies are lazzies"" means: If something is a razzie, then it is a lazzie.
+
+So, by transitivity:
+
+- If something is a bloop → it is a razzie → it is a lazzie.
+
+Therefore, every bloop is a lazzie.
+
+Answer: yes"
+6bit,logic-02,logic,True,stop,58,accept ['no'],"No, we cannot conclude for certain that Tom is black. The statement ""Some cats are black"" only tells us that at least one cat is black, but it does not say that all cats are black. Tom being a cat does not necessarily mean he is black.
+
+Answer: no"
+6bit,logic-03,logic,True,stop,10,accept ['chloe'],"Chloe is the shortest.
+
+Answer: Chloe"
+6bit,logic-04,logic,True,stop,98,accept ['no'],"The statement ""If it rains, the ground gets wet"" is a conditional:  
+If R → W (If it rains, the ground gets wet).
+
+We are told that the ground is not wet: ¬W.
+
+We are asked: Did it rain?
+
+In logic, from ""If R → W"" and ""¬W"", we can conclude ¬R by **modus tollens**.
+
+So, if the ground is not wet, it did not rain.
+
+Answer: no"
+6bit,logic-05,logic,True,stop,216,"accept ['4', '4th', 'fourth', 'position 4']","We are given:
+
+- Five people stand in positions 1 to 5.
+- Gus is in position 1.
+- Eve is in position 3.
+- Fay is in position 5.
+- Dan stands **immediately before** Eve.
+- Hal is the fifth person.
+
+We are to find in which position Hal is.
+
+---
+
+Step-by-step:
+
+Positions: 1 — 2 — 3 — 4 — 5
+
+Given:
+
+- Position 1: Gus
+- Position 3: Eve
+- Position 5: Fay
+
+Dan stands **immediately before** Eve.
+
+Eve is in position 3 → immediately before is position 2.
+
+So Dan is in position 2.
+
+So far:
+
+- 1: Gus  
+- 2: Dan  
+- 3: Eve  
+- 5: Fay  
+
+Only position 4 is left.
+
+The people are: Gus, Dan, Eve, Fay, and Hal.
+
+So Hal must be in the remaining position: position 4.
+
+Answer: 4
+
+Answer: 4"
+6bit,logic-06,logic,True,stop,11,"accept ['grandfather', 'grandpa', 'paternal grandfather']","A is the grandfather of C.
+
+Answer: grandfather"
+6bit,logic-07,logic,True,stop,93,expected 42,"Look at the differences between terms:
+
+6 - 2 = 4  
+12 - 6 = 6  
+20 - 12 = 8  
+30 - 20 = 10  
+
+The differences are increasing by 2: 4, 6, 8, 10 → next difference is 12.
+
+So, 30 + 12 = 42.
+
+Answer: 42"
+6bit,logic-08,logic,False,length,384,accept ['both'],"We are told:
+
+- There are three boxes:
+  - One contains only apples
+  - One contains only oranges
+  - One contains both apples and oranges
+- **Every box is labelled incorrectly.**
+- You take one fruit from the box labelled **'both'**, and it is an **apple**.
+- We are to determine what the box labelled **'oranges'** contains.
+
+---
+
+### Step 1: Understand the labeling and the fact that all labels are wrong.
+
+Since **every box is labelled incorrectly**, that means:
+
+- The box labelled ""both"" does **not** contain both fruits.
+- The box labelled ""apples"" does **not** contain only apples.
+- The box labelled ""oranges"" does **not** contain only oranges.
+
+So, all labels are false.
+
+---
+
+### Step 2: Take a fruit from the box labelled ""both""
+
+You pick one fruit from the box labelled ""both"" and it is an **apple**.
+
+Since the box is **labelled incorrectly**, it **cannot** contain both apples and oranges.
+
+But it **does** contain an apple — so it **must contain only apples**.
+
+Because:
+- It can't contain both (label is wrong),
+- It contains an apple,
+- So it must be the ""only apples"" box.
+
+✅ So, the box labelled ""both"" actually contains **only apples**.
+
+---
+
+### Step 3: Now we know:
+
+- Box labelled ""both"" → only apples
+- All labels are wrong.
+
+So, the box labelled ""apples"" cannot contain only apples → it must contain either oranges or both.
+But it can't contain only apples (label is wrong), so it's either ""only oranges"" or ""both"".
+
+Similarly, the box labelled ""oranges"" cannot contain only oranges → so it must be either ""only apples"" or ""both"".
+
+But we"
+6bit,logic-09,logic,True,stop,84,accept ['saturday'],"Today is Wednesday.  
+We need to find the day of the week 10 days from today.
+
+Since the week has 7 days, we can find the remainder when 10 is divided by 7:
+
+10 ÷ 7 = 1 remainder 3
+
+So, 10 days from Wednesday is 3 days after Wednesday.
+
+Wednesday + 3 days = Saturday
+
+Answer: Saturday"
+6bit,json-01,json_extraction,True,stop,23,all fields match,"{""name"": ""Maria Lopez"", ""age"": 34, ""city"": ""Lisbon""}"
+6bit,json-02,json_extraction,True,stop,34,all fields match,"{""order_id"": ""A-1042"", ""quantity"": 3, ""unit_price"": 7.5, ""destination"": ""Berlin""}"
+6bit,json-03,json_extraction,True,stop,33,all fields match,"{""date"": ""2025-03-14"", ""time"": ""15:30"", ""room"": ""4B""}"
+6bit,json-04,json_extraction,False,stop,29,mismatched keys: ['product'],"{""product"": ""Aurora X2 headphones"", ""price"": 129.99, ""in_stock"": true}"
+6bit,json-05,json_extraction,True,stop,24,all fields match,"{""email"": ""help@example.org"", ""phone"": ""+1-555-0142""}"
+6bit,json-06,json_extraction,True,stop,20,all fields match,"{""ingredients"": [""flour"", ""sugar"", ""eggs"", ""butter""]}"
+6bit,json-07,json_extraction,True,stop,42,all fields match,"{""flight"": ""BA284"", ""origin"": ""London"", ""destination"": ""Boston"", ""departure"": ""09:15"", ""arrival"": ""11:50""}"
+6bit,json-08,json_extraction,True,stop,19,all fields match,"{""respondents"": 1250, ""yes_percent"": 64}"
+6bit,json-09,json_extraction,True,stop,15,all fields match,"{""open_weekends"": false, ""free_parking"": true}"
+6bit,instr-01,instruction_following,True,stop,4,all rules pass,ONE TWO THREE
+6bit,instr-02,instruction_following,True,stop,12,all rules pass,"- Apple  
+- Banana  
+- Cherry  
+- Orange"
+6bit,instr-03,instruction_following,True,stop,19,all rules pass,There's nothing quite like the first sip of freshly brewed coffee to start the day DONE.
+6bit,instr-04,instruction_following,True,stop,10,all rules pass,"banana,banana,banana,banana,banana"
+6bit,instr-05,instruction_following,True,stop,2,all rules pass,blue
+6bit,instr-06,instruction_following,True,stop,17,all rules pass,"[2, 4, 6, 8, 10]"
+6bit,instr-07,instruction_following,False,stop,11,failed rules: ['word_count'],"Vast, blue ocean stretches to the horizon."
+6bit,instr-08,instruction_following,True,stop,2,all rules pass,yes
+6bit,instr-09,instruction_following,True,stop,6,all rules pass,"ALPHA  
+OMEGA"
+8bit,arith-01,arithmetic,True,stop,60,expected 1786,"47 × 38  
+= 47 × (40 - 2)  
+= 47×40 - 47×2  
+= 1880 - 94  
+= 1786
+
+Answer: 1786"
+8bit,arith-02,arithmetic,True,stop,44,expected 45,"Cost of one pen = $3.75  
+Cost of 12 pens = 12 × 3.75 = 45.00
+
+Answer: 45.00"
+8bit,arith-03,arithmetic,True,stop,32,expected 126,"15% of 840 = 0.15 × 840 = 126  
+Answer: 126"
+8bit,arith-04,arithmetic,True,stop,39,expected 120,"Speed = Distance ÷ Time  
+Speed = 270 km ÷ 2.25 hours  
+Speed = 120 km/h  
+
+Answer: 120"
+8bit,arith-05,arithmetic,True,stop,48,expected 107,"(125 + 375) = 500  
+500 / 4 = 125  
+125 - 18 = 107  
+
+Answer: 107"
+8bit,arith-06,arithmetic,True,stop,101,expected 198,"Perimeter of a rectangle = 2 × (length + width)  
+Given: Perimeter = 58 cm, width = 11 cm  
+
+So:  
+58 = 2 × (length + 11)  
+29 = length + 11  
+length = 29 - 11 = 18 cm  
+
+Area = length × width = 18 × 11 = 198 cm²  
+
+Answer: 198"
+8bit,arith-07,arithmetic,True,stop,61,expected 64,"Sara starts with 3 × 24 = 72 apples.  
+She gives away 17: 72 - 17 = 55.  
+She buys 9 more: 55 + 9 = 64.  
+
+Answer: 64"
+8bit,arith-08,arithmetic,True,stop,122,expected 1830,"To find the sum of all integers from 1 to 60 inclusive, use the formula for the sum of an arithmetic series:
+
+$$
+\text{Sum} = \frac{n}{2}(first\ term + last\ term)
+$$
+
+Here, $ n = 60 $, first term = 1, last term = 60.
+
+$$
+\text{Sum} = \frac{60}{2}(1 + 60) = 30 \times 61 = 1830
+$$
+
+Answer: 1830"
+8bit,arith-09,arithmetic,True,stop,60,expected 80,"Increase $80 by 25%:  
+$80 × 1.25 = $100
+
+Decrease $100 by 20%:  
+$100 × 0.80 = $80
+
+Answer: 80"
+8bit,logic-01,logic,True,stop,157,accept ['yes'],"We are given two statements:
+
+1. All bloops are razzies.  
+2. All razzies are lazzies.
+
+We are asked: Is every bloop necessarily a lazzie?
+
+Let’s analyze:
+
+- If all bloops are razzies, then every bloop belongs to the set of razzies.
+- If all razzies are lazzies, then every razzie belongs to the set of lazzies.
+
+Therefore, every bloop (being a razzie) is also a lazzie.
+
+This is a transitive relationship:  
+bloop → razzie → lazzie  
+So, bloop → lazzie.
+
+Thus, every bloop is necessarily a lazzie.
+
+Answer: yes"
+8bit,logic-02,logic,True,stop,58,accept ['no'],"No, we cannot conclude for certain that Tom is black. The statement ""Some cats are black"" only tells us that at least one cat is black, but it does not imply that all cats are black. Tom being a cat does not guarantee that he is black.
+
+Answer: no"
+8bit,logic-03,logic,True,stop,7,accept ['chloe'],"Chloe
+
+Answer: Chloe"
+8bit,logic-04,logic,True,stop,123,accept ['no'],"The statement ""If it rains, the ground gets wet"" is a conditional:  
+If R → W (If it rains, the ground gets wet).
+
+We are told that the ground is not wet: ¬W.
+
+We are asked: Did it rain?
+
+In logic, from a conditional statement R → W, and the negation of the consequent (¬W), we can infer the negation of the antecedent (¬R) by **modus tollens**.
+
+So:  
+R → W  
+¬W  
+∴ ¬R
+
+Therefore, it did not rain.
+
+Answer: no"
+8bit,logic-05,logic,True,stop,253,"accept ['4', '4th', 'fourth', 'position 4']","We are given:
+
+- Five people stand in positions 1 to 5.
+- Gus is in position 1.
+- Eve is in position 3.
+- Fay is in position 5.
+- Dan stands **immediately before** Eve.
+- Hal is the fifth person.
+
+We are to find **in which position Hal is**.
+
+---
+
+Step-by-step:
+
+Positions: 1 — 2 — 3 — 4 — 5
+
+Given:
+
+- Gus → position 1
+- Eve → position 3
+- Fay → position 5
+
+So far:
+
+1: Gus  
+2: ?  
+3: Eve  
+4: ?  
+5: Fay
+
+Now: ""Dan stands immediately before Eve.""
+
+Eve is in position 3 → immediately before is position 2.
+
+So Dan is in position 2.
+
+Now we have:
+
+1: Gus  
+2: Dan  
+3: Eve  
+4: ?  
+5: Fay
+
+People so far: Gus, Dan, Eve, Fay → missing one person: Hal.
+
+Hal is the fifth person → so Hal must be the one not yet placed.
+
+Only position left is position 4.
+
+So Hal is in position 4.
+
+Answer: 4
+
+Answer: 4"
+8bit,logic-06,logic,True,stop,11,"accept ['grandfather', 'grandpa', 'paternal grandfather']","A is the grandfather of C.
+
+Answer: grandfather"
+8bit,logic-07,logic,True,stop,93,expected 42,"Look at the differences between terms:
+
+6 - 2 = 4  
+12 - 6 = 6  
+20 - 12 = 8  
+30 - 20 = 10  
+
+The differences are increasing by 2: 4, 6, 8, 10 → next difference is 12.
+
+So, 30 + 12 = 42.
+
+Answer: 42"
+8bit,logic-08,logic,False,length,384,accept ['both'],"We are told:
+
+- There are three boxes:
+  - One contains only apples
+  - One contains only oranges
+  - One contains both apples and oranges
+- **Every box is labelled incorrectly.**
+- You take one fruit from the box labelled **'both'** and it is an **apple**.
+- We are to determine what the box labelled **'oranges'** contains.
+
+---
+
+### Step 1: Understand the labeling and the fact that all labels are wrong.
+
+Since **all boxes are mislabelled**, we can use that to deduce the actual contents.
+
+Let’s denote the boxes by their labels:
+
+- Box A: labelled ""both""
+- Box B: labelled ""apples""
+- Box C: labelled ""oranges""
+
+But **all labels are wrong**.
+
+So:
+- The box labelled ""both"" does **not** contain both fruits.
+- The box labelled ""apples"" does **not** contain only apples.
+- The box labelled ""oranges"" does **not** contain only oranges.
+
+---
+
+### Step 2: Take a fruit from the box labelled ""both""
+
+We are told: we take one fruit from the box labelled ""both"" and it is an **apple**.
+
+So, the box labelled ""both"" contains **at least one apple**.
+
+But since the label is **wrong**, it **cannot** contain both apples and oranges.
+
+Therefore, the box labelled ""both"" must contain **only apples**.
+
+> Why? Because:
+> - It's not both (label is wrong)
+> - It has an apple → so it can't be only oranges (wouldn't have an apple)
+> - So it must be only apples.
+
+So:
+- Box labelled ""both"" → **only apples**
+
+---
+
+### Step 3: Use the fact that all labels are wrong
+
+Now we know:
+- Box labelled ""both"""
+8bit,logic-09,logic,True,stop,107,accept ['saturday'],"If today is Wednesday, we can count 10 days forward:
+
+- 1 day from Wednesday = Thursday  
+- 2 days = Friday  
+- 3 days = Saturday  
+- 4 days = Sunday  
+- 5 days = Monday  
+- 6 days = Tuesday  
+- 7 days = Wednesday (a full week)  
+- 8 days = Thursday  
+- 9 days = Friday  
+- 10 days = Saturday  
+
+So, 10 days from Wednesday is Saturday.
+
+Answer: Saturday"
+8bit,json-01,json_extraction,True,stop,23,all fields match,"{""name"": ""Maria Lopez"", ""age"": 34, ""city"": ""Lisbon""}"
+8bit,json-02,json_extraction,True,stop,34,all fields match,"{""order_id"": ""A-1042"", ""quantity"": 3, ""unit_price"": 7.5, ""destination"": ""Berlin""}"
+8bit,json-03,json_extraction,True,stop,33,all fields match,"{""date"": ""2025-03-14"", ""time"": ""15:30"", ""room"": ""4B""}"
+8bit,json-04,json_extraction,False,stop,29,mismatched keys: ['product'],"{""product"": ""Aurora X2 headphones"", ""price"": 129.99, ""in_stock"": true}"
+8bit,json-05,json_extraction,True,stop,24,all fields match,"{""email"": ""help@example.org"", ""phone"": ""+1-555-0142""}"
+8bit,json-06,json_extraction,True,stop,20,all fields match,"{""ingredients"": [""flour"", ""sugar"", ""eggs"", ""butter""]}"
+8bit,json-07,json_extraction,True,stop,42,all fields match,"{""flight"": ""BA284"", ""origin"": ""London"", ""destination"": ""Boston"", ""departure"": ""09:15"", ""arrival"": ""11:50""}"
+8bit,json-08,json_extraction,True,stop,19,all fields match,"{""respondents"": 1250, ""yes_percent"": 64}"
+8bit,json-09,json_extraction,True,stop,15,all fields match,"{""open_weekends"": false, ""free_parking"": true}"
+8bit,instr-01,instruction_following,True,stop,4,all rules pass,ONE TWO THREE
+8bit,instr-02,instruction_following,True,stop,13,all rules pass,"- Apple  
+- Banana  
+- Orange  
+- Grapes"
+8bit,instr-03,instruction_following,True,stop,19,all rules pass,There's nothing quite like the first sip of freshly brewed coffee to start the day DONE.
+8bit,instr-04,instruction_following,True,stop,10,all rules pass,"banana,banana,banana,banana,banana"
+8bit,instr-05,instruction_following,True,stop,2,all rules pass,blue
+8bit,instr-06,instruction_following,True,stop,17,all rules pass,"[2, 4, 6, 8, 10]"
+8bit,instr-07,instruction_following,False,stop,11,failed rules: ['word_count'],"Vast, blue ocean stretches to the horizon."
+8bit,instr-08,instruction_following,True,stop,2,all rules pass,yes
+8bit,instr-09,instruction_following,True,stop,6,all rules pass,"ALPHA  
+OMEGA"
